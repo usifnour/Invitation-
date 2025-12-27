@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engagement Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!-- Added Aston Script font -->
+<link href="https://fonts.cdnfonts.com/css/aston-script" rel="stylesheet">
+<style>
+:root {
+  --dark-text: #6e665e;
+  --light-text: #8a837c;
+  --bg: #f6f2ee;
+  --envelope: #efe9e3;
+  --gold: #b89d6d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Wrapper */
+.wrapper {
+  position: relative;
+  width: 320px;
+  height: 480px;
+}
+
+/* Envelope */
+.envelope {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 230px;
+  background: var(--envelope);
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  transition: opacity .5s ease, transform .5s ease;
+  z-index: 3;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 120px solid #e1dad3;
+  transform-origin: top;
+  transition: transform .6s ease;
+}
+
+.pocket {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid #e9e2db;
+  border-right: 160px solid #e9e2db;
+  border-bottom: 115px solid #dfd8d1;
+}
+
+/* Invitation */
+.invitation {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: 300px;
+  height: 440px;
+  transform: translate(-50%, 120px);
+  background: url("bg.jpeg") center/cover no-repeat;
+  text-align: center;
+  padding: 30px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .8s ease, opacity .8s ease;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper.open .invitation {
+  transform: translate(-50%, -180px);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+/* Open state */
+.wrapper.open .flap {
+  transform: rotateX(180deg);
+}
+
+.wrapper.open .envelope {
+  opacity: 0;
+  transform: scale(.9);
+  pointer-events: none;
+}
+
+/* Text */
+h1 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-top: 0;
+  color: var(--light-text);
+  line-height: 1.4;
+  position: relative;
+}
+
+/* Decorative underline after h1 */
+.decorative-line {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+  margin: 12px auto;
+  position: relative;
+}
+
+/* Optional decorative dots at ends */
+.decorative-line::before,
+.decorative-line::after {
+  content: '•';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.decorative-line::before {
+  left: -12px;
+}
+
+.decorative-line::after {
+  right: -12px;
+}
+
+/* UPDATED: Aston Script for S&H - Perfectly positioned between purple lines */
+h2 {
+  font-family: 'Aston Script', cursive;
+  font-size: 30px;
+  color: var(--dark-text);
+  margin: 6px 0 4px;
+  font-weight: 400;
+  text-align: center;
+  width: 100%;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  transform: translateY(-2px);
+  letter-spacing: 1px;
+}
+
+.names {
+  font-size: 26px;
+  color: var(--dark-text);
+  margin-top: 5px;
+  line-height: 1.2;
+}
+
+.date {
+  font-family: 'Parisienne', cursive;
+  font-size: 20px;
+  margin-top: 15px;
+  color: var(--dark-text);
+  line-height: 1.2;
+}
+
+.location {
+  font-size: 14px;
+  margin-top: 5px;
+  color: var(--light-text);
+  line-height: 1.2;
+}
+
+/* Google Maps Button */
+.map-btn {
+  margin-top: 20px;
+  padding: 8px 18px;
+  border: 1px solid var(--light-text);
+  background: transparent;
+  color: var(--light-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1.4;
+}
+
+.small {
+  font-size: 11px;
+  margin-top: 25px;
+  color: var(--light-text);
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+/* Hint - Matches Date font */
+.hint {
+  position: absolute;
+  bottom: -40px;
+  width: 100%;
+  text-align: center;
+  font-family: 'Parisienne', cursive;
+  font-size: 18px;
+  color: var(--light-text);
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+  .wrapper {
+    width: 90vw;
+    max-width: 350px;
+    height: 90vh;
+    max-height: 600px;
+  }
+
+  .invitation {
+    width: 85vw;
+    max-width: 280px;
+    height: 75vh;
+    max-height: 500px;
+    padding: 25px 15px;
+  }
+  
+  /* Adjusted S&H for mobile - between purple lines */
+  h2 {
+    font-size: 36px;
+    margin: 6px 0 4px;
+    line-height: 0.8;
+    transform: translateY(-3px);
+  }
+  
+  .decorative-line {
+    margin: 10px auto;
+    width: 70px;
+  }
+  
+  .names {
+    font-size: 22px;
+    margin-top: 8px;
+  }
+  
+  .date {
+    font-size: 18px;
+    margin-top: 15px;
+  }
+  
+  .location {
+    font-size: 13px;
+  }
+  
+  .map-btn {
+    margin-top: 18px;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+  
+  .small {
+    margin-top: 20px;
+    font-size: 10px;
+  }
+  
+  .hint {
+    font-size: 16px;
+    bottom: -35px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 350px) {
+  .invitation {
+    padding: 20px 10px;
+  }
+  
+  h2 {
+    font-size: 32px;
+    margin: 5px 0 3px;
+    line-height: 0.75;
+    transform: translateY(-2px);
+  }
+  
+  .decorative-line {
+    margin: 8px auto;
+    width: 60px;
+  }
+  
+  .names {
+    font-size: 20px;
+  }
+  
+  .date {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" onclick="openCard()">
+
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="pocket"></div>
+  </div>
+
+  <div class="invitation">
+    <h1>You're Invited to<br>Our <b>ENGAGEMENT</b></h1>
+    
+    <!-- Added decorative underline -->
+    <div class="decorative-line"></div>
+
+    <h2>S & H</h2>
+
+    <div class="names">Shady and Haneen</div>
+
+    <div class="date">28.12.2025</div>
+
+    <div class="location">location</div>
+
+    <a 
+      class="map-btn"
+      href="https://www.google.com/maps/place/31%C2%B015'34.1%22N+29%C2%B059'36.6%22E/@31.2594663,29.9909105,17z/data=!3m1!4b1!4m4!3m3!8m2!3d31.2594663!4d29.9934854?hl=en&entry=ttu&g_ep=EgoyMDI5MTIwOS4wIKXMDSoKLDEwMDc5MjA3MUgBUAM%3D"
+      target="_blank">
+      Open in Google Maps
+    </a>
+
+    <div class="small">We are waiting for you</div>
+  </div>
+
+  <div class="hint" id="hint">Click to open</div>
+
+</div>
+
+<script>
+function openCard() {
+  document.querySelector('.wrapper').classList.add('open');
+  document.getElementById('hint').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
